@@ -46,6 +46,11 @@ graph TD
     C -->|Selective Disclosure| D[Public Verification: Verified ✓]
 ```
 
+### 🛡️ Security & Access Control Model
+- **Role-Based Authorization**: Distinct circuit permissions for Farmers, Logistics Operators, Verifiers, and Admins.
+- **Witness State Isolation**: Private witness data never leaves client local prover runtime.
+- **Escrow Settlement Safeguards**: Funds remain locked in Compact contract escrow state until custody delivery is logged without open dispute.
+
 ---
 
 ## 3. Transparent Pricing Economics
