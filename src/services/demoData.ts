@@ -205,6 +205,27 @@ export const INITIAL_BATCHES: AgriculturalBatch[] = [
     zkProofHash: '0x4499cca4f901bc33ef92810a902199e71a003f92e88a01129bca',
     qrHash: '0x1192e44_FT-2026-00127',
     hasDiscrepancy: false
+  },
+  {
+    id: 'BATCH-105',
+    batchCode: 'FT-2026-00128',
+    farmerId: 'FARMER-001',
+    farmerName: 'Rajesh Kumar',
+    productName: 'First Flush Darjeeling Green Tea',
+    category: 'Spices',
+    harvestDate: '2026-08-23',
+    totalQuantityKg: 150,
+    availableQuantityKg: 120,
+    customerPricePerKg: 450,
+    originRegion: 'Darjeeling, West Bengal',
+    targetCity: 'Kolkata & Mumbai Metro',
+    freshnessStatus: 'Ultra Fresh',
+    verificationState: 'Quality Verified',
+    lifecycleState: 'LISTED',
+    imageUrl: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500&auto=format&fit=crop&q=80',
+    zkProofHash: '0x5500dda4f901bc33ef92810a902199e71a003f92e88a01129bca',
+    qrHash: '0x3381a11_FT-2026-00128',
+    hasDiscrepancy: false
   }
 ];
 
