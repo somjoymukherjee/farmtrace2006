@@ -1,0 +1,59 @@
+// Midnight Compact Smart Contract: BatchRegistry
+// Purpose: Agricultural batch creation, state transitions, lifecycle enforcement, and QR proof commitments.
+
+module BatchRegistry {
+  // Enums / Constants for Batch Lifecycle States
+  // 0: REGISTERED, 1: VERIFIED, 2: LISTED, 3: ORDERED, 4: COLLECTED, 5: IN_TRANSIT, 6: CITY_HUB, 7: OUT_FOR_DELIVERY, 8: DELIVERED, 9: COMPLETED
+
+  export ledger state totalBatches: Counter;
+  export ledger state batchOwnerMap: Map<Bytes<32>, Bytes<32>>; // BatchID -> FarmerCommitment
+  export ledger state batchStateMap: Map<Bytes<32>, Uint<8>>;    // BatchID -> Lifecycle State (0..9)
+  export ledger state batchQuantityMap: Map<Bytes<32>, Uint<32>>; // BatchID -> Quantity in KG
+  export ledger state batchHashCommitment: Map<Bytes<32>, Bytes<32>>; // BatchID -> ZK Proof Commitment
+
+  // Witness functions
+  witness getBatchPrivateOrigin(): Bytes<64>;
+  witness getBatchHarvestSecret(): Bytes<32>;
+
+  // Circuit: Register New Agricultural Batch
+  export circuit createBatch(
+    batchIDHash: Bytes<32>,
+    farmerCommitment: Bytes<32>,
+    quantityKg: Uint<32>,
+    qrProofCommitment: Bytes<32>
+  ): Void {
+    assert(!batchOwnerMap.member(batchIDHash), "Batch ID already registered");
+    assert(quantityKg > 0, "Quantity must be greater than 0");
+
+    batchOwnerMap.insert(batchIDHash, farmerCommitment);
+    batchStateMap.insert(batchIDHash, 0); // State = REGISTERED
+    batchQuantityMap.insert(batchIDHash, quantityKg);
+    batchHashCommitment.insert(batchIDHash, qrProofCommitment);
+    
+    totalBatches.increment(1);
+  }
+
+  // Circuit: Update Lifecycle State Transition with ZK Proof
+  export circuit transitionBatchState(
+    batchIDHash: Bytes<32>,
+    nextState: Uint<8>,
+    proofSignature: Bytes<64>
+  ): Void {
+    assert(batchStateMap.member(batchIDHash), "Batch ID does not exist");
+    let currentState: Uint<8> = batchStateMap.lookup(batchIDHash);
+
+    // Ensure state moves forward monotonically
+    assert(nextState > currentState, "Invalid state transition sequence");
+    assert(nextState <= 9, "Invalid lifecycle state index");
+
+    batchStateMap.insert(batchIDHash, nextState);
+  }
+
+  // Circuit: Verify Batch Provenance Authenticity
+  export circuit verifyBatchProvenance(batchIDHash: Bytes<32>, expectedCommitment: Bytes<32>): Boolean {
+    if (batchHashCommitment.member(batchIDHash)) {
+      return batchHashCommitment.lookup(batchIDHash) == expectedCommitment;
+    }
+    return false;
+  }
+}

@@ -1,0 +1,44 @@
+// Midnight Compact Smart Contract: SupplyChain
+// Purpose: Multi-node custody tracking, weight check, and automatic discrepancy detection.
+
+module SupplyChain {
+  export ledger state custodyEventCount: Counter;
+  export ledger state discrepancyCount: Counter;
+
+  // Event maps: CustodyID -> Discrepancy Flag
+  export ledger state custodyDiscrepancyMap: Map<Bytes<32>, Boolean>;
+  export ledger state custodyExpectedQtyMap: Map<Bytes<32>, Uint<32>>;
+  export ledger state custodyReceivedQtyMap: Map<Bytes<32>, Uint<32>>;
+
+  // Circuit: Record Custody Handover Event
+  export circuit recordCustodyTransfer(
+    custodyEventID: Bytes<32>,
+    batchID: Bytes<32>,
+    handlerRole: Uint<8>, // 1: Collection Hub, 2: City Hub, 3: Last Mile Logistics
+    expectedQtyKg: Uint<32>,
+    actualReceivedQtyKg: Uint<32>
+  ): Void {
+    assert(!custodyExpectedQtyMap.member(custodyEventID), "Custody event already logged");
+
+    custodyExpectedQtyMap.insert(custodyEventID, expectedQtyKg);
+    custodyReceivedQtyMap.insert(custodyEventID, actualReceivedQtyKg);
+
+    // Check for discrepancy
+    if (expectedQtyKg != actualReceivedQtyKg) {
+      custodyDiscrepancyMap.insert(custodyEventID, true);
+      discrepancyCount.increment(1);
+    } else {
+      custodyDiscrepancyMap.insert(custodyEventID, false);
+    }
+
+    custodyEventCount.increment(1);
+  }
+
+  // Circuit: Check Discrepancy Status
+  export circuit hasDiscrepancy(custodyEventID: Bytes<32>): Boolean {
+    if (custodyDiscrepancyMap.member(custodyEventID)) {
+      return custodyDiscrepancyMap.lookup(custodyEventID);
+    }
+    return false;
+  }
+}

@@ -1,0 +1,37 @@
+// Midnight Compact Smart Contract: VerificationRegistry
+// Purpose: Privacy-preserving verified claims (Organic, GlobalGAP, Soil Quality) and verifier signatures.
+
+module VerificationRegistry {
+  export ledger state verifiedClaimsCount: Counter;
+  export ledger state claimRevocationMap: Map<Bytes<32>, Boolean>;
+  export ledger state claimValidityMap: Map<Bytes<32>, Boolean>;
+
+  // Circuit: Issue Verified Claim ZK Commitment
+  export circuit issueVerificationClaim(
+    claimHash: Bytes<32>,
+    verifierID: Bytes<32>,
+    expirationTimestamp: Uint<64>
+  ): Void {
+    assert(!claimValidityMap.member(claimHash), "Claim hash already exists");
+    
+    claimValidityMap.insert(claimHash, true);
+    claimRevocationMap.insert(claimHash, false);
+    verifiedClaimsCount.increment(1);
+  }
+
+  // Circuit: Revoke Verification Claim
+  export circuit revokeVerificationClaim(claimHash: Bytes<32>): Void {
+    assert(claimValidityMap.member(claimHash), "Claim hash does not exist");
+    
+    claimRevocationMap.insert(claimHash, true);
+    claimValidityMap.insert(claimHash, false);
+  }
+
+  // Circuit: Verify ZK Claim Validity
+  export circuit isClaimValid(claimHash: Bytes<32>): Boolean {
+    if (claimValidityMap.member(claimHash)) {
+      return claimValidityMap.lookup(claimHash) && !claimRevocationMap.lookup(claimHash);
+    }
+    return false;
+  }
+}

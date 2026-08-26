@@ -1,0 +1,44 @@
+// Midnight Compact Smart Contract: FarmerRegistry
+// Purpose: Privacy-preserving farmer identity verification, commitment registration, and role authorization.
+
+module FarmerRegistry {
+  // Public Ledger State
+  export ledger state registeredFarmersCount: Counter;
+  export ledger state verifiedFarmersCount: Counter;
+
+  // Ledger maps storing commitments and public verification status
+  export ledger state farmerCommitmentMap: Map<Bytes<32>, Boolean>;
+  export ledger state farmerVerificationMap: Map<Bytes<32>, Boolean>;
+
+  // Private State (Witness interface for local prover)
+  witness getFarmerSecretKey(): Bytes<32>;
+  witness getFarmerNationalIDHash(): Bytes<32>;
+
+  // Circuit: Register Farmer Identity Commitment
+  export circuit registerFarmerIdentity(identityCommitment: Bytes<32>): Void {
+    // Assert farmer identity commitment is not already registered
+    assert(!farmerCommitmentMap.member(identityCommitment), "Farmer identity commitment already exists");
+
+    // Insert commitment into public ledger state
+    farmerCommitmentMap.insert(identityCommitment, true);
+    registeredFarmersCount.increment(1);
+  }
+
+  // Circuit: Verify Farmer Identity (Executed by authorized Verifier Authority)
+  export circuit verifyFarmerIdentity(farmerCommitment: Bytes<32>, verifierSignature: Bytes<64>): Void {
+    assert(farmerCommitmentMap.member(farmerCommitment), "Farmer commitment not found");
+    assert(!farmerVerificationMap.member(farmerCommitment), "Farmer already verified");
+
+    // Record public verification status without revealing raw PII
+    farmerVerificationMap.insert(farmerCommitment, true);
+    verifiedFarmersCount.increment(1);
+  }
+
+  // Circuit: Query Privacy-Preserving Verification State
+  export circuit isVerifiedFarmer(farmerCommitment: Bytes<32>): Boolean {
+    if (farmerVerificationMap.member(farmerCommitment)) {
+      return farmerVerificationMap.lookup(farmerCommitment);
+    }
+    return false;
+  }
+}

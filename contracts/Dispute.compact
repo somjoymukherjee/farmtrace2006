@@ -1,0 +1,34 @@
+// Midnight Compact Smart Contract: Dispute
+// Purpose: Dispute filing, evidence commitments, and escrow resolution.
+
+module Dispute {
+  export ledger state totalDisputes: Counter;
+  export ledger state resolvedDisputes: Counter;
+
+  // Dispute Status: 0: FILED, 1: UNDER_REVIEW, 2: RESOLVED_REFUND, 3: RESOLVED_REJECTED
+  export ledger state disputeStatusMap: Map<Bytes<32>, Uint<8>>;
+  export ledger state disputeEvidenceMap: Map<Bytes<32>, Bytes<32>>;
+
+  // Circuit: File Dispute
+  export circuit fileDispute(
+    disputeID: Bytes<32>,
+    orderID: Bytes<32>,
+    evidenceHash: Bytes<32>
+  ): Void {
+    assert(!disputeStatusMap.member(disputeID), "Dispute ID already filed");
+
+    disputeStatusMap.insert(disputeID, 0); // State = FILED
+    disputeEvidenceMap.insert(disputeID, evidenceHash);
+
+    totalDisputes.increment(1);
+  }
+
+  // Circuit: Resolve Dispute
+  export circuit resolveDispute(disputeID: Bytes<32>, resolutionCode: Uint<8>): Void {
+    assert(disputeStatusMap.member(disputeID), "Dispute ID not found");
+    assert(resolutionCode == 2 || resolutionCode == 3, "Invalid resolution code");
+
+    disputeStatusMap.insert(disputeID, resolutionCode);
+    resolvedDisputes.increment(1);
+  }
+}
