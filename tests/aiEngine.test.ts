@@ -32,4 +32,19 @@ describe('AI Demand & Spoilage Recommendation Engine', () => {
     expect(analysis.balanceStatus).toBe('DEFICIT');
     expect(analysis.recommendedPricePerKg).toBeGreaterThan(180);
   });
+
+  it('should apply temperature acceleration factor for high ambient heat', () => {
+    const harvestDate = new Date().toISOString().slice(0, 10);
+    const analysisHighHeat = AIDemandEngine.analyzeBatchDemand(
+      'Fresh Vine Tomatoes',
+      'Vegetables',
+      400,
+      harvestDate,
+      40,
+      'Kolkata Metro',
+      38 // High temperature 38°C
+    );
+
+    expect(analysisHighHeat.seasonalTempFactor).toBe(0.85);
+  });
 });
