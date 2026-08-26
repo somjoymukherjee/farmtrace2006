@@ -12,6 +12,7 @@ export interface AIDemandRecommendation {
   freshnessWindowDaysRemaining: number;
   recommendedAction: string;
   confidenceScore: number; // 0-100%
+  seasonalTempFactor: number;
 }
 
 export class AIDemandEngine {
@@ -24,14 +25,18 @@ export class AIDemandEngine {
     quantityKg: number,
     harvestDateStr: string,
     currentPricePerKg: number,
-    cityTarget: string = 'Kolkata Metro'
+    cityTarget: string = 'Kolkata Metro',
+    ambientTemperatureCelsius: number = 32
   ): AIDemandRecommendation {
     const harvestDate = new Date(harvestDateStr);
     const now = new Date();
     const daysSinceHarvest = Math.max(0, Math.floor((now.getTime() - harvestDate.getTime()) / (1000 * 60 * 60 * 24)));
 
+    // Ambient temperature factor scaling (temperatures > 30°C reduce shelf-life window)
+    const tempFactor = ambientTemperatureCelsius > 30 ? 0.85 : 1.0;
+
     // Category perishability windows (days)
-    const perishabilityLimit: Record<string, number> = {
+    const basePerishabilityLimit: Record<string, number> = {
       'Vegetables': 5,
       'Fruits': 7,
       'Grains': 180,
@@ -39,7 +44,7 @@ export class AIDemandEngine {
       'Dairy': 3
     };
 
-    const maxDays = perishabilityLimit[category] || 7;
+    const maxDays = Math.round((basePerishabilityLimit[category] || 7) * tempFactor);
     const daysRemaining = Math.max(0, maxDays - daysSinceHarvest);
 
     let spoilageRisk: 'LOW' | 'MEDIUM' | 'HIGH' = 'LOW';
@@ -93,7 +98,8 @@ export class AIDemandEngine {
       spoilageRisk,
       freshnessWindowDaysRemaining: daysRemaining,
       recommendedAction,
-      confidenceScore: 94
+      confidenceScore: 94,
+      seasonalTempFactor: tempFactor
     };
   }
 
