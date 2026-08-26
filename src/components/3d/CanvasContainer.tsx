@@ -13,12 +13,18 @@ export const CanvasContainer: React.FC<CanvasContainerProps> = ({
   className = 'w-full h-full min-h-[350px]'
 }) => {
   const [hasWebGL, setHasWebGL] = useState<boolean>(true);
+  const [isLowPowerDevice, setIsLowPowerDevice] = useState<boolean>(false);
 
   useEffect(() => {
     try {
       const canvas = document.createElement('canvas');
       const isSupported = !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
       setHasWebGL(isSupported);
+
+      // Detect low hardware concurrency (e.g. mobile devices with < 4 logical processors)
+      if (typeof navigator !== 'undefined' && navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4) {
+        setIsLowPowerDevice(true);
+      }
     } catch (_e) {
       setHasWebGL(false);
     }
@@ -40,8 +46,12 @@ export const CanvasContainer: React.FC<CanvasContainerProps> = ({
     <div className={`${className} relative`}>
       <Canvas
         camera={{ position: [0, 5, 12], fov: 45 }}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-        dpr={[1, 2]}
+        gl={{
+          antialias: !isLowPowerDevice,
+          alpha: true,
+          powerPreference: isLowPowerDevice ? 'low-power' : 'high-performance'
+        }}
+        dpr={isLowPowerDevice ? 1 : [1, 2]}
       >
         <Suspense fallback={null}>
           {children}
