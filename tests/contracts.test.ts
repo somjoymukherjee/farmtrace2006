@@ -49,4 +49,17 @@ describe('FarmTrace Compact Contracts & ZK Prover', () => {
     expect(custody.expectedQtyKg).toBe(500);
     expect(custody.actualReceivedQtyKg).toBe(470);
   });
+
+  it('should verify zero discrepancy when weights match exactly', async () => {
+    const custody = await bindings.recordCustodyTransfer(
+      'FT-2026-TEST-02',
+      'Collection Hub',
+      350,
+      350,
+      'Ratnagiri Hub'
+    );
+
+    expect(custody.hasDiscrepancy).toBe(false);
+    expect(custody.actualReceivedQtyKg).toBe(350);
+  });
 });
