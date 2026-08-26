@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { Settings, ShieldAlert, BarChart3, Users, DollarSign, CheckCircle2, AlertTriangle, RefreshCw } from 'lucide-react';
+import { PREVIEW_CONTRACT_ADDRESSES, PREVIEW_SHIELDED_WALLETS } from '../midnight/previewContractAddresses';
+import { Settings, ShieldAlert, BarChart3, Users, DollarSign, CheckCircle2, AlertTriangle, RefreshCw, Key } from 'lucide-react';
 
 export const AdminDashboard: React.FC = () => {
-  const { batches, orders, custodyEvents } = useApp();
+  const { batches, orders } = useApp();
 
   const [farmerBps, setFarmerBps] = useState<number>(8500); // 85%
   const [logisticsBps, setLogisticsBps] = useState<number>(1000); // 10%
@@ -37,7 +38,7 @@ export const AdminDashboard: React.FC = () => {
             </span>
           </h1>
           <p className="text-sm text-slate-300">
-            Monitor ecosystem metrics, configure transparent fee allocations, and resolve supply-chain disputes.
+            Monitor ecosystem metrics, configure transparent fee allocations, and inspect preview contract address commitments.
           </p>
         </div>
       </div>
@@ -66,6 +67,44 @@ export const AdminDashboard: React.FC = () => {
           <span className="text-xs text-slate-400">Active Network Node</span>
           <p className="text-sm font-bold text-sky-400 mt-1 font-mono">Midnight Preprod Testnet</p>
           <span className="text-[10px] text-slate-400">Mainnet Preparation Ready</span>
+        </div>
+      </div>
+
+      {/* PREVIEW & PREPROD CONTRACT ADDRESS REGISTRY DISPLAY */}
+      <div className="bg-farm-card border border-emerald-500/40 p-6 rounded-3xl shadow-xl space-y-4">
+        <div className="flex items-center justify-between border-b border-emerald-900/60 pb-3">
+          <h3 className="font-bold text-white text-base flex items-center gap-2">
+            <Key className="w-5 h-5 text-emerald-400" />
+            Midnight Preprod Preview Contract Addresses & Shielded Wallets
+          </h3>
+          <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
+            NETWORK: PREPROD
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+          <div className="bg-slate-900/90 p-4 rounded-2xl border border-emerald-900/60 space-y-2">
+            <span className="text-slate-400 block text-[10px] uppercase font-bold text-emerald-400">COMPACT CONTRACT ADDRESS COMMITMENTS</span>
+            <div className="space-y-1.5 text-slate-200">
+              <p><span className="text-slate-400">FarmerRegistry:</span> <span className="text-emerald-300">{PREVIEW_CONTRACT_ADDRESSES.farmerRegistry}</span></p>
+              <p><span className="text-slate-400">BatchRegistry:</span> <span className="text-emerald-300">{PREVIEW_CONTRACT_ADDRESSES.batchRegistry}</span></p>
+              <p><span className="text-slate-400">Marketplace:</span> <span className="text-emerald-300">{PREVIEW_CONTRACT_ADDRESSES.marketplace}</span></p>
+              <p><span className="text-slate-400">SupplyChain:</span> <span className="text-emerald-300">{PREVIEW_CONTRACT_ADDRESSES.supplyChain}</span></p>
+              <p><span className="text-slate-400">VerificationRegistry:</span> <span className="text-emerald-300">{PREVIEW_CONTRACT_ADDRESSES.verificationRegistry}</span></p>
+              <p><span className="text-slate-400">Dispute:</span> <span className="text-emerald-300">{PREVIEW_CONTRACT_ADDRESSES.dispute}</span></p>
+            </div>
+          </div>
+
+          <div className="bg-slate-900/90 p-4 rounded-2xl border border-emerald-900/60 space-y-2">
+            <span className="text-slate-400 block text-[10px] uppercase font-bold text-amber-400">LACE WALLET PREPROD SHIELDED ADDRESSES</span>
+            <div className="space-y-1.5 text-slate-200">
+              <p><span className="text-slate-400">Farmer Wallet:</span> <span className="text-amber-300">{PREVIEW_SHIELDED_WALLETS.farmer}</span></p>
+              <p><span className="text-slate-400">Customer Wallet:</span> <span className="text-amber-300">{PREVIEW_SHIELDED_WALLETS.customer}</span></p>
+              <p><span className="text-slate-400">Logistics Wallet:</span> <span className="text-amber-300">{PREVIEW_SHIELDED_WALLETS.logistics}</span></p>
+              <p><span className="text-slate-400">Verifier Wallet:</span> <span className="text-amber-300">{PREVIEW_SHIELDED_WALLETS.verifier}</span></p>
+              <p><span className="text-slate-400">Admin Wallet:</span> <span className="text-amber-300">{PREVIEW_SHIELDED_WALLETS.admin}</span></p>
+            </div>
+          </div>
         </div>
       </div>
 
