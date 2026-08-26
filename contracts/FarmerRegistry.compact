@@ -1,5 +1,6 @@
 // Midnight Compact Smart Contract: FarmerRegistry
 // Purpose: Privacy-preserving farmer identity verification, commitment registration, and role authorization.
+// Optimization: Circuit state checks utilize indexed Map lookup to minimize zero-knowledge constraints.
 
 module FarmerRegistry {
   // Public Ledger State
