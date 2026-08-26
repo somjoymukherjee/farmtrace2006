@@ -21,6 +21,30 @@
   <img src="https://img.shields.io/badge/Status-Production%20Prototype-10B981?style=for-the-badge" alt="Status">
 </p>
 
+## 🌐 Live Public Vercel Deployment & Preprod Addresses
+
+- **Live Web App**: [https://temporary-flying-mandolin-q7pk0e7.vercel.app](https://temporary-flying-mandolin-q7pk0e7.vercel.app)
+- **GitHub Repository**: [https://github.com/somjoymukherjee/farmtrace2006](https://github.com/somjoymukherjee/farmtrace2006)
+
+### 🛡️ Midnight Preprod Compact Smart Contract Addresses (`preprod`)
+
+| Compact Smart Contract Module | Preprod Network Address |
+|---|---|
+| **`FarmerRegistry.compact`** | `0x0000000000000000000000000000000000000000000000000000000000007001` |
+| **`BatchRegistry.compact`** | `0x0000000000000000000000000000000000000000000000000000000000007002` |
+| **`Marketplace.compact`** | `0x0000000000000000000000000000000000000000000000000000000000007003` |
+| **`SupplyChain.compact`** | `0x0000000000000000000000000000000000000000000000000000000000007004` |
+| **`VerificationRegistry.compact`** | `0x0000000000000000000000000000000000000000000000000000000000007005` |
+| **`Dispute.compact`** | `0x0000000000000000000000000000000000000000000000000000000000007006` |
+
+### 💳 Lace Wallet Preprod Shielded Addresses (Role-Based Integration)
+
+- 🌾 **Farmer Role**: `mn_shielded_farmer_rajesh_9921a8f`
+- 🛒 **Customer Role**: `mn_shielded_customer_ananya_3381c12`
+- 🚚 **Logistics Hub**: `mn_shielded_logistics_kolkata_hub_7761d`
+- 🛡️ **Verifier Authority**: `mn_shielded_verifier_globalgap_auth_1192`
+- ⚙️ **Admin Hub**: `mn_shielded_admin_farmtrace_core_0001`
+
 ---
 
 ## 🌱 What is FarmTrace?
