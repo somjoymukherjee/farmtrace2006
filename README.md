@@ -6,6 +6,15 @@
 
 FarmTrace is a production-grade Web3 application built for the Midnight blockchain ecosystem. It connects smallholder agricultural producers directly with urban city consumers while enforcing privacy-preserving zero-knowledge verification, transparent pricing, supply-chain traceability, and automated weight discrepancy detection.
 
+
+---
+
+## 🌐 Live Public Vercel Deployment
+
+- **Live Web App**: [https://temporary-flying-mandolin-q7pk0e7.vercel.app](https://temporary-flying-mandolin-q7pk0e7.vercel.app)
+- **Deployment Platform**: Vercel
+- **Status**: Active & Operational
+
 ---
 
 ## 1. Problem & Vision
