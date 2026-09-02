@@ -23,7 +23,7 @@
 
 ## 🌐 Live Public Vercel Deployment & Preprod Addresses
 
-- **Live Web App**: [https://temporary-flying-mandolin-q7pk0e7.vercel.app](https://temporary-flying-mandolin-q7pk0e7.vercel.app)
+- **Live Web App**: [https://temporary-flying-mandolin-q7pk0e7.vercel.app](https://jets-proved-paul-jam.trycloudflare.com/)
 - **GitHub Repository**: [https://github.com/somjoymukherjee/farmtrace2006](https://github.com/somjoymukherjee/farmtrace2006)
 
 ### 🛡️ Midnight Preprod Compact Smart Contract Addresses (`preprod`)
